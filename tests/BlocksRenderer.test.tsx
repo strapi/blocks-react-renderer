@@ -236,7 +236,7 @@ describe('BlocksRenderer', () => {
       expect(screen.getByRole('listitem')).toHaveTextContent('Nested item 1');
     });
 
-    it('renders images', () => {
+    it.each(['Test', ''])('renders images with alt text %j', (alternativeText) => {
       render(
         <BlocksRenderer
           content={[
@@ -244,7 +244,7 @@ describe('BlocksRenderer', () => {
               type: 'image',
               image: {
                 name: 'test',
-                alternativeText: 'Test',
+                alternativeText,
                 caption: 'Test',
                 width: 100,
                 height: 100,
@@ -264,10 +264,10 @@ describe('BlocksRenderer', () => {
         />
       );
 
-      const image = screen.getByRole('img', { name: /test/i });
+      const image = screen.getByAltText(alternativeText);
       expect(image).toBeInTheDocument();
       expect(image).toHaveAttribute('src', 'https://test.com/test.jpg');
-      expect(image).toHaveAttribute('alt', 'Test');
+      expect(image).toHaveAttribute('alt', alternativeText);
     });
 
     it('handles missing block components', () => {
