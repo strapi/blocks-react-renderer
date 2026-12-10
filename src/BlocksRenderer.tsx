@@ -150,7 +150,7 @@ const defaultComponents: ComponentsContextValue = {
       return <ul>{props.children}</ul>;
     },
     'list-item': (props) => <li>{props.children}</li>,
-    image: (props) => <img src={props.image.url} alt={props.image.alternativeText || undefined} />,
+    image: (props) => <img src={props.image.url} alt={props.image.alternativeText ?? undefined} />,
   },
   modifiers: {
     bold: (props) => <strong>{props.children}</strong>,
